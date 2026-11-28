@@ -1,18 +1,34 @@
 extends Node
-## Day-ahead market (UAH/Mwh). Test hourly prices until real data
+## Day-ahead market (UAH/Mwh). Real RDN price
+## shifted one year back hrom today
 
-const TEST_PRICES := [
-	3000, 2800, 2600, 2500, 2500, 2700,
-	3200, 4000, 4500, 4200, 3800, 3500,
-	3300, 3200, 3400, 3800, 4500, 5500,
-	6500, 7000, 6000, 5000, 4000, 3400,
-]
+const CSV_PATH := "res://data/prices/rdn.csv"
 
+var prices := {}
+
+func _ready() -> void:
+	var f := FileAccess.open(CSV_PATH,FileAccess.READ)
+	if f == null:
+		push_error("Cannot open " + CSV_PATH)
+		return
+	f.get_line()
+	while  not f.eof_reached():
+		var row := f.get_line().split(",")
+		if row.size() == 2 :
+			prices[row[0]] = row[1].to_float()
+		
 func get_price() -> float:
+	var d := Time.get_date_dict_from_system()
+	var day: int = d.day
+	if d.month == 2 and day == 29:
+		day = 28
 	var hour := int(GameClock.game_hours) % 24
-	return float(TEST_PRICES[hour])
+	var key := "%04d-%02d-%02dT%02d:00" % [
+		d.year - 1, d.month, day, hour]
+	return prices.get(key, 0.0)
 	
 func sell_all() -> void:
-	var mwh := Economy.energy_kwh / 1000.0
+	var mwh := Economy.energy_kwh/1000.0
 	Economy.money_uah += mwh * get_price()
 	Economy.energy_kwh = 0.0
+	
