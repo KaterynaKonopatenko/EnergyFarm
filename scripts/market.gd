@@ -1,5 +1,5 @@
 extends Node
-## Day-ahead market (UAH/Mwh). Real RDN price
+## Day-ahead market (WIN/Mwh). Real RDN price
 ## shifted one year back hrom today
 
 const CSV_PATH := "res://data/prices/rdn.csv"
@@ -29,6 +29,6 @@ func get_price() -> float:
 	
 func sell_all() -> void:
 	var mwh := Economy.energy_kwh/1000.0
-	Economy.money_uah += mwh * get_price()
+	Economy.money += mwh * get_price()
 	Economy.energy_kwh = 0.0
 	
