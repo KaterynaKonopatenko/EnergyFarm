@@ -18,14 +18,17 @@ func _ready() -> void:
 			prices[row[0]] = row[1].to_float()
 		
 func get_price() -> float:
+	var hour := int(GameClock.game_hours) % 24
+	return get_price_at(hour)
+	
+func get_price_at(hour: int) -> float:
 	var d := Time.get_date_dict_from_system()
 	var day: int = d.day
 	if d.month == 2 and day == 29:
 		day = 28
-	var hour := int(GameClock.game_hours) % 24
 	var key := "%04d-%02d-%02dT%02d:00" % [
-		d.year - 1, d.month, day, hour]
-	return prices.get(key, 0.0)
+		d.year - 1, d.month,day,hour]
+	return prices.get(key,0.0)
 	
 func sell_all() -> void:
 	var mwh := Economy.energy_kwh/1000.0

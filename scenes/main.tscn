@@ -38,5 +38,8 @@ text = "Продати енергію"
 layout_mode = 2
 text = "Купити панель (5000 WIN)"
 
+[node name="StationLabel" type="Label" parent="HUD/VBoxContainer" unique_id=352018139]
+layout_mode = 2
+
 [node name="SolarPanel" type="Node" parent="." unique_id=1834378674]
 script = ExtResource("2_0wfyh")

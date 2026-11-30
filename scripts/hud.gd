@@ -8,6 +8,13 @@ extends CanvasLayer
 @onready var speed_buttons: HBoxContainer = $VBoxContainer/SpeedButtons
 @onready var sell_button: Button = $VBoxContainer/SellButton
 @onready var buy_button: Button = $VBoxContainer/BuyPanelButton
+@onready var station_label: Label = $VBoxContainer/StationLabel
+
+const MODE_TEXT := {
+	"charge" : "заряд",
+	"sell" : "продаж",
+	"idle" : "живлення споживачів",
+}
 
 func _ready() -> void:
 	sell_button.pressed.connect(Market.sell_all)
@@ -27,3 +34,8 @@ func _process(_delta: float) -> void:
 	money_label.text = "Монети: %.0f WIN" % Economy.money
 	clock_label.text = "Час: %s (x%d)" % [time_text, speed]
 	price_label.text = "Ціна: %.0f WIN/МВт·год" % price
+	var mode: String = MODE_TEXT[Station.mode]
+	station_label.text = "АКБ: %.0f кВт·год, %s" % [
+		Station.soc_kwh, mode]
+	station_label.text += ", за день: %+.0f WIN" % [
+		Station.day_result]
