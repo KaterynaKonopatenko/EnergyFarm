@@ -4,7 +4,7 @@ extends Node
 # Speed buyyons (x2,x5...) will change time_scaler
 const START_HOUR := 6         # game start at 6:00
 const SECOND_PER_HOUR := 3600.0    # real second in one hour
-const ALLOWED_SPEEDS := [1.0,2.0,5.0,10.0]  # speed button values
+const ALLOWED_SPEEDS := [1.0,2.0,5.0,10.0,600.0]  # speed button values
 
 var time_scale := 1.0    # current speed multiplier
 var game_hours := float(START_HOUR)  # total game hours since start
