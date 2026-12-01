@@ -31,16 +31,19 @@ var plan: Array[String] = []
 var mode := "idle"
 var day_result := 0.0
 var last_hour := -1
+var last_day := -1
 
 func _process(_delta: float) -> void:
-	var hour := int(GameClock.game_hours) % 24
-	if hour == last_hour:
+	var total := int(GameClock.game_hours)
+	if total == last_hour:
 		return
-	if last_hour == -1 or hour == 0:
+	last_hour = total
+	var day := int(total / 24.0)
+	if day != last_day:
+		last_day = day
 		make_plan()
 		day_result = 0.0
-	last_hour = hour
-	run_hour(hour)
+	run_hour(total % 24)
 
 func price(h: int) -> float:
 	return Market.get_price_at(h) / 1000.0
@@ -67,7 +70,7 @@ func make_plan() -> void:
 			j -= 1
 
 func dona_kw(h: int) -> float:
-	var weekday: int = Time.get_date_dict_from_system().weekday
+	var weekday: int = GameClock.get_date().weekday
 	if weekday == 0 or weekday == 6:
 		return 0.0
 	if h < DONA_START or h >= DONA_END:
@@ -78,7 +81,7 @@ func sun_kw(h: int) -> float:
 	var i := h - SUN_FIRST_HOUR
 	if i < 0 or i >= SUN_SHAPE.size():
 		return 0.0
-	var month: int = Time.get_date_dict_from_system().month
+	var month: int = GameClock.get_date().month
 	return SUN_KWH_DAY[month - 1] * SUN_SHAPE[i] / 3000.0
 
 func keep_for_sell(h: int) -> bool:

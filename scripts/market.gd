@@ -1,6 +1,6 @@
 extends Node
-## Day-ahead market (WIN/Mwh). Real RDN price
-## shifted one year back hrom today
+## Day-ahead market (WIN/MWh). Real RDN price
+## one year before the game date
 
 const CSV_PATH := "res://data/prices/rdn.csv"
 
@@ -22,7 +22,7 @@ func get_price() -> float:
 	return get_price_at(hour)
 	
 func get_price_at(hour: int) -> float:
-	var d := Time.get_date_dict_from_system()
+	var d := GameClock.get_date()
 	var day: int = d.day
 	if d.month == 2 and day == 29:
 		day = 28
