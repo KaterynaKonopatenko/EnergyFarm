@@ -12,7 +12,7 @@ func _ready() -> void:
 		push_error("Cannot open " + CSV_PATH)
 		return
 	f.get_line()
-	while  not f.eof_reached():
+	while not f.eof_reached():
 		var row := f.get_line().split(",")
 		if row.size() == 2 :
 			prices[row[0]] = row[1].to_float()
@@ -26,9 +26,12 @@ func get_price_at(hour: int) -> float:
 	var day: int = d.day
 	if d.month == 2 and day == 29:
 		day = 28
-	var key := "%04d-%02d-%02dT%02d:00" % [
-		d.year - 1, d.month,day,hour]
-	return prices.get(key,0.0)
+	for back in [1, 2, 0]:
+		var key := "%04d-%02d-%02dT%02d:00" % [
+			d.year - back, d.month, day, hour]
+		if prices.has(key):
+			return prices[key]
+	return 0.0
 	
 func sell_all() -> void:
 	var mwh := Economy.energy_kwh/1000.0

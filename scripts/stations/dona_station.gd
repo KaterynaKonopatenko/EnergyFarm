@@ -90,6 +90,10 @@ func keep_for_sell(h: int) -> bool:
 			return plan.slice(h + 1, w[1]).has("sell")
 	return false
 
+func can_buy_kwh(h: int) -> float:
+	var money := maxf(Economy.money, 0.0)
+	return money / (price(h) + DELIVERY)
+
 func run_hour(h: int) -> void:
 	var need: float = dona_kw(h) + C2_KW[h]
 	var net := sun_kw(h) - need
@@ -98,6 +102,8 @@ func run_hour(h: int) -> void:
 	mode = plan[h]
 	if mode == "charge":
 		var into := minf(space, GRID_KW + net)
+		into = minf(into, can_buy_kwh(h) + net)
+		into = maxf(into, 0.0)
 		soc_kwh += into * CHARGE_EFF
 		grid = into - net
 	elif mode == "sell":

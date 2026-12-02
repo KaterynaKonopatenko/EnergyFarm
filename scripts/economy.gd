@@ -1,7 +1,7 @@
 extends Node
 ## Player resources: stored energy (kWh) and money (WIN) owned stations
 
-const START_MONEY := 10000.0
+const START_MONEY := 100000.0
 const SOLAR_PANEL_PRICE := 5000.0
 
 var energy_kwh := 0.0
